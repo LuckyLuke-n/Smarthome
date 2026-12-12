@@ -14,11 +14,9 @@ Welcome to the SmartHome application! This application allows you to monitor and
   - Developed using .NET for server-side functionality.
   - RabbitMQ as a MQTT message bus
   - MongoDB as NoSQL storage
-  - Prometheus for metrics
-  - OpenTelemetry collector
-- On kubernetes cluster
+  - Prometheus for weather and indoor measurement data
+  - OpenTelemetry collector to send logs, traces and metrics to SigNoz
   - Traefik as reverse proxy
-  - HiveMQ as MQTT message bus
 - API Integration: Utilizes the [tomorrow.io](https://tomorrow.io) API to retrieve outdoor weather data.
 - Sensors: Compatible with BME280 sensors for measuring temperature, humidity, and pressure indoors.
 
