@@ -1,6 +1,10 @@
 using Smarthome.AmbientCollector.Api.Extensions;
 using Smarthome.Core.DomainObjects;
 using Smarthome.Core.Models;
+using TomorrowIoForecastDto = Smarthome.AmbientCollector.Api.Repositories.WeatherReport.Api.TomorrowIoForecastDto;
+using TomorrowIoForecastTimeline = Smarthome.AmbientCollector.Api.Repositories.WeatherReport.Api.TomorrowIoForecastTimeline;
+using TomorrowIoForecastTimelines = Smarthome.AmbientCollector.Api.Repositories.WeatherReport.Api.TomorrowIoForecastTimelines;
+using TomorrowIoForecastValues = Smarthome.AmbientCollector.Api.Repositories.WeatherReport.Api.TomorrowIoForecastValues;
 
 namespace Smarthome.AmbientCollector.Test;
 

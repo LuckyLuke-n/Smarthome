@@ -26,15 +26,17 @@ public static class TomorrowIoMappingExtensions
 
     public static ForecastWeatherReport ToForecastWeatherReport(this TomorrowIoForecastDto tomorrowIo)
     {
-        // the last entry in the minutely forecast is one hour away
-        var oneHourForecast = tomorrowIo.Timelines?.Minutely?.LastOrDefault()?.Values;
+        var minutely = tomorrowIo.Timelines?.Minutely;
+        double oneHourForecast = 0;
+        if (minutely?.Count > 0 && minutely.All(m => m?.Values is not null))
+            oneHourForecast = minutely.Max(m => m!.Values!.PrecipitationProbability) ?? 0;
 
         ForecastWeatherReport forecastWeatherReport = new()
         {
             Location = tomorrowIo.Location?.Name ?? "N/A",
             Latitude = tomorrowIo.Location?.Lat ?? 0,
             Longitude = tomorrowIo.Location?.Lon ?? 0,
-            PrecipitationProbability = oneHourForecast?.PrecipitationProbability ?? 0,
+            PrecipitationProbability = oneHourForecast,
         };
 
         return forecastWeatherReport;
