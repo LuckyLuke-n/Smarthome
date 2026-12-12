@@ -5,8 +5,8 @@
     "name": "adlrshf",
     "namespace": "default",
     "uid": "6zyo7byypIdlkjSGXPLyIpYm6OJcHk4G7Cggwu5wl20X",
-    "resourceVersion": "1",
-    "generation": 1,
+    "resourceVersion": "9",
+    "generation": 12,
     "creationTimestamp": "2026-08-21T21:39:08Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "3"
@@ -14,7 +14,7 @@
     "annotations": {
       "grafana.app/createdBy": "user:dftpak7uhx81sa",
       "grafana.app/updatedBy": "user:dftpak7uhx81sa",
-      "grafana.app/updatedTimestamp": "2026-08-21T21:39:08Z",
+      "grafana.app/updatedTimestamp": "2026-12-12T17:31:55Z",
       "grafana.app/folder": ""
     }
   },
@@ -259,7 +259,7 @@
                         "alias": "$geographic_location",
                         "disableTextWrap": false,
                         "editorMode": "builder",
-                        "expr": "avg(ambient_weather_current_temperatureApparent_celsius{location=\"$geographic_location\"})",
+                        "expr": "avg(ambient_weather_current_temperature_apparent_celsius{location=\"$geographic_location\"})",
                         "fullMetaSearch": false,
                         "groupBy": [
                           {
@@ -416,7 +416,7 @@
                       "spec": {
                         "disableTextWrap": false,
                         "editorMode": "builder",
-                        "expr": "avg(ambient_weather_current_windSpeed_meters_per_second{location=\"$geographic_location\"})",
+                        "expr": "avg(ambient_weather_current_wind_speed_meters_per_second{location=\"$geographic_location\"})",
                         "fullMetaSearch": false,
                         "groupBy": [
                           {
@@ -515,7 +515,7 @@
                 "percentChangeColorMode": "standard",
                 "reduceOptions": {
                   "calcs": [
-                    "last"
+                    "lastNotNull"
                   ],
                   "fields": "",
                   "values": false
@@ -549,7 +549,7 @@
                       "spec": {
                         "disableTextWrap": false,
                         "editorMode": "builder",
-                        "expr": "avg(ambient_weather_current_pressure_hPa{location=\"$geographic_location\"})",
+                        "expr": "max(ambient_weather_hourly_precipitation_probability_percent{location=\"$geographic_location\"})",
                         "fullMetaSearch": false,
                         "includeNullMetadata": true,
                         "instant": false,
@@ -570,7 +570,7 @@
           "description": "",
           "id": 15,
           "links": [],
-          "title": "Pressure in $geographic_location",
+          "title": "Chance of rain in $geographic_location",
           "vizConfig": {
             "group": "stat",
             "kind": "VizConfig",
@@ -580,27 +580,26 @@
                   "color": {
                     "mode": "thresholds"
                   },
-                  "decimals": 1,
-                  "max": 25,
+                  "decimals": 0,
                   "min": 0,
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
                       {
-                        "color": "blue",
+                        "color": "green",
                         "value": 0
                       },
                       {
-                        "color": "green",
-                        "value": 1000
+                        "color": "orange",
+                        "value": 33
                       },
                       {
                         "color": "red",
-                        "value": 1020
+                        "value": 67
                       }
                     ]
                   },
-                  "unit": "pressurehpa"
+                  "unit": "percent"
                 },
                 "overrides": []
               },
@@ -612,7 +611,7 @@
                 "percentChangeColorMode": "standard",
                 "reduceOptions": {
                   "calcs": [
-                    "last"
+                    "lastNotNull"
                   ],
                   "fields": "",
                   "values": false
@@ -648,7 +647,7 @@
                         "disableTextWrap": false,
                         "editorMode": "builder",
                         "exemplar": false,
-                        "expr": "ambient_envsensor_temperature_celsius{sensor_location=\"living room\"}",
+                        "expr": "avg(ambient_envsensor_temperature_celsius{sensor_location=\"living room\"})",
                         "fullMetaSearch": false,
                         "groupBy": [
                           {
@@ -820,7 +819,7 @@
                       "spec": {
                         "disableTextWrap": false,
                         "editorMode": "builder",
-                        "expr": "avg(ambient_weather_current_rainIntensity_mm_per_hour{location=~\"$geographic_location\"})",
+                        "expr": "avg(ambient_weather_current_rain_intensity_mm_per_hour{location=~\"$geographic_location\"})",
                         "fullMetaSearch": false,
                         "includeNullMetadata": true,
                         "instant": false,
@@ -945,7 +944,7 @@
                         "disableTextWrap": false,
                         "editorMode": "builder",
                         "exemplar": false,
-                        "expr": "ambient_envsensor_temperature_celsius{sensor_location=\"bathroom\"}",
+                        "expr": "avg by() (ambient_envsensor_temperature_celsius{sensor_location=\"bathroom\"})",
                         "fullMetaSearch": false,
                         "groupBy": [
                           {
@@ -1013,7 +1012,7 @@
           "description": "",
           "id": 27,
           "links": [],
-          "title": "Bedroom",
+          "title": "Bathroom",
           "vizConfig": {
             "group": "stat",
             "kind": "VizConfig",
@@ -1119,7 +1118,7 @@
                         "disableTextWrap": false,
                         "editorMode": "builder",
                         "exemplar": false,
-                        "expr": "ambient_envsensor_temperature_celsius{sensor_location=\"bedroom\"}",
+                        "expr": "avg(ambient_envsensor_temperature_celsius{sensor_location=\"bedroom\"})",
                         "fullMetaSearch": false,
                         "groupBy": [
                           {
@@ -1187,7 +1186,7 @@
           "description": "",
           "id": 28,
           "links": [],
-          "title": "Bathroom",
+          "title": "Bedroom",
           "vizConfig": {
             "group": "stat",
             "kind": "VizConfig",
@@ -2196,7 +2195,7 @@
                       "spec": {
                         "disableTextWrap": false,
                         "editorMode": "builder",
-                        "expr": "avg(ambient_weather_current_temperatureApparent_celsius{location=\"$geographic_location\"})",
+                        "expr": "avg(ambient_weather_current_temperature_apparent_celsius{location=\"$geographic_location\"})",
                         "fullMetaSearch": false,
                         "includeNullMetadata": true,
                         "instant": false,
@@ -2273,7 +2272,7 @@
                 "orientation": "auto",
                 "reduceOptions": {
                   "calcs": [
-                    "last"
+                    "lastNotNull"
                   ],
                   "fields": "",
                   "values": false
@@ -2452,7 +2451,7 @@
                           "name": "panel-4"
                         },
                         "height": 7,
-                        "width": 16,
+                        "width": 15,
                         "x": 0,
                         "y": 0
                       }
@@ -2465,8 +2464,8 @@
                           "name": "panel-6"
                         },
                         "height": 7,
-                        "width": 8,
-                        "x": 16,
+                        "width": 9,
+                        "x": 15,
                         "y": 0
                       }
                     },
@@ -2478,7 +2477,7 @@
                           "name": "panel-3"
                         },
                         "height": 7,
-                        "width": 16,
+                        "width": 15,
                         "x": 0,
                         "y": 7
                       }
@@ -2490,9 +2489,9 @@
                           "kind": "ElementReference",
                           "name": "panel-8"
                         },
-                        "height": 7,
-                        "width": 4,
-                        "x": 16,
+                        "height": 5,
+                        "width": 5,
+                        "x": 15,
                         "y": 7
                       }
                     },
@@ -2503,7 +2502,7 @@
                           "kind": "ElementReference",
                           "name": "panel-10"
                         },
-                        "height": 3,
+                        "height": 5,
                         "width": 2,
                         "x": 20,
                         "y": 7
@@ -2516,7 +2515,7 @@
                           "kind": "ElementReference",
                           "name": "panel-15"
                         },
-                        "height": 3,
+                        "height": 5,
                         "width": 2,
                         "x": 22,
                         "y": 7
@@ -2530,9 +2529,9 @@
                           "name": "panel-25"
                         },
                         "height": 2,
-                        "width": 4,
-                        "x": 20,
-                        "y": 10
+                        "width": 3,
+                        "x": 15,
+                        "y": 12
                       }
                     },
                     {
@@ -2543,8 +2542,8 @@
                           "name": "panel-27"
                         },
                         "height": 2,
-                        "width": 2,
-                        "x": 20,
+                        "width": 3,
+                        "x": 18,
                         "y": 12
                       }
                     },
@@ -2556,8 +2555,8 @@
                           "name": "panel-28"
                         },
                         "height": 2,
-                        "width": 2,
-                        "x": 22,
+                        "width": 3,
+                        "x": 21,
                         "y": 12
                       }
                     }
@@ -2657,7 +2656,7 @@
             "text": "München, Bayern, Deutschland",
             "value": "München, Bayern, Deutschland"
           },
-          "definition": "label_values(weather_current_temperature_degC{location=\"$geographic_location\"},location)",
+          "definition": "label_values(ambient_weather_current_temperature_celsius{location=\"$geographic_location\"},location)",
           "hide": "dontHide",
           "includeAll": false,
           "label": "Location",
@@ -2672,7 +2671,7 @@
             "kind": "DataQuery",
             "spec": {
               "qryType": 1,
-              "query": "label_values(weather_current_temperature_degC{location=\"$geographic_location\"},location)",
+              "query": "label_values(ambient_weather_current_temperature_celsius{location=\"$geographic_location\"},location)",
               "refId": "PrometheusVariableQueryEditor-VariableQuery"
             },
             "version": "v0"
