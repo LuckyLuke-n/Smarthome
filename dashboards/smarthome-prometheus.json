@@ -6,7 +6,7 @@
     "namespace": "default",
     "uid": "6zyo7byypIdlkjSGXPLyIpYm6OJcHk4G7Cggwu5wl20X",
     "resourceVersion": "9",
-    "generation": 10,
+    "generation": 12,
     "creationTimestamp": "2026-08-21T21:39:08Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "3"
@@ -259,7 +259,7 @@
                         "alias": "$geographic_location",
                         "disableTextWrap": false,
                         "editorMode": "builder",
-                        "expr": "avg(ambient_weather_current_temperatureApparent_celsius{location=\"$geographic_location\"})",
+                        "expr": "avg(ambient_weather_current_temperature_apparent_celsius{location=\"$geographic_location\"})",
                         "fullMetaSearch": false,
                         "groupBy": [
                           {
@@ -2569,7 +2569,7 @@
           {
             "kind": "RowsLayoutRow",
             "spec": {
-              "collapse": false,
+              "collapse": true,
               "layout": {
                 "kind": "GridLayout",
                 "spec": {
