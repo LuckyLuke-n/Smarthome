@@ -1,29 +1,10 @@
 ﻿namespace Smarthome.AmbientCollector.Api.Repositories.WeatherReport.Api
 {
 	[Serializable]
-	public class TomorrowIoWeatherDto
+	public class TomorrowIoRealtimeDto
 	{
 		public Data? Data { get; set; }
 		public Location? Location { get; set; }
-
-		public WeatherReport ToWeatherReport()
-		{
-			WeatherReport weatherReport = new()
-			{
-				Location = Location?.Name ?? "N/A",
-				Latitude = Location?.Lat ?? 0,
-				Longitude = Location?.Lon ?? 0,
-				Temperature = Data?.Values?.Temperature ?? 0,
-				TemperatureApparent = Data?.Values?.TemperatureApparent ?? 0,
-				Humidity = Data?.Values?.Humidity ?? 0,
-				RainIntensity = Data?.Values?.RainIntensity ?? 0,
-				PressureSurfaceLevel = Data?.Values?.PressureSurfaceLevel ?? 0,
-				PressureSeaLevel = Data?.Values?.PressureSeaLevel ?? 0,
-				WindSpeed = Data?.Values?.WindSpeed ?? 0,
-			};
-
-			return weatherReport;
-		}
 	}
 
 	[Serializable]

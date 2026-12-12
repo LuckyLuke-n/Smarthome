@@ -4,7 +4,7 @@ using Smarthome.Core.Models;
 
 namespace Smarthome.AmbientCollector.Test;
 
-public class MappingExtensionsTests
+public class DtoMappingExtensionsTests
 {
     [Fact]
     public void ToEntity_FromCreateLocationRequestDto_ShouldMapAllFields()
