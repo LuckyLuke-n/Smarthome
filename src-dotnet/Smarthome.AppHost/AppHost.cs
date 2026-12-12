@@ -21,7 +21,8 @@ var ambientcollector = builder.AddDotnetProject("ambientcollector", "../../src-d
     .WaitFor(rabbitmq)
     .WithReference(mongo)
     .WithEnvironment("ConnectionStrings__smarthome-mqtt", "mqtt://guest:ZdMVWXxa15bVpxMpNesbyt@localhost:1883")
-    .WithEnvironment("WeatherApi__Endpoint", "https://api.tomorrow.io/v4/weather/realtime")
+    .WithEnvironment("WeatherApi__EndpointRealtime", "https://api.tomorrow.io/v4/weather/realtime")
+    .WithEnvironment("WeatherApi__EndpointForecast", "https://api.tomorrow.io/v4/weather/forecast")
     .WithEnvironment("WeatherApi__ApiKey", apiKey)
     .WithEnvironment("WeatherApi__RefreshIntervalInMinutes", "5");
 

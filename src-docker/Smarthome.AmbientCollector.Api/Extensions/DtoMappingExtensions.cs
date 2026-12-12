@@ -3,7 +3,7 @@ using Smarthome.Core.Models;
 
 namespace Smarthome.AmbientCollector.Api.Extensions;
 
-public static class MappingExtensions
+public static class DtoMappingExtensions
 {
     public static Location ToEntity(this CreateLocationRequestDto dto)
     {
