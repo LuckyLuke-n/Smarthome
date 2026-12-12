@@ -1,6 +1,6 @@
 ﻿namespace Smarthome.AmbientCollector.Api.Repositories.WeatherReport
 {
-	public class WeatherReport
+	public class RealtimeWeatherReport
 	{
 		public string Location { get; set; } = string.Empty;
 		public double Latitude { get; set; }
