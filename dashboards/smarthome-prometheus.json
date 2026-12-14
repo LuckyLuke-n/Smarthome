@@ -5,8 +5,8 @@
     "name": "adlrshf",
     "namespace": "default",
     "uid": "6zyo7byypIdlkjSGXPLyIpYm6OJcHk4G7Cggwu5wl20X",
-    "resourceVersion": "9",
-    "generation": 12,
+    "resourceVersion": "13",
+    "generation": 15,
     "creationTimestamp": "2026-08-21T21:39:08Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "3"
@@ -14,7 +14,7 @@
     "annotations": {
       "grafana.app/createdBy": "user:dftpak7uhx81sa",
       "grafana.app/updatedBy": "user:dftpak7uhx81sa",
-      "grafana.app/updatedTimestamp": "2026-12-12T17:31:55Z",
+      "grafana.app/updatedTimestamp": "2026-12-14T08:20:35Z",
       "grafana.app/folder": ""
     }
   },
@@ -508,7 +508,7 @@
                 "overrides": []
               },
               "options": {
-                "colorMode": "background",
+                "colorMode": "background_solid",
                 "graphMode": "none",
                 "justifyMode": "auto",
                 "orientation": "auto",
@@ -604,7 +604,7 @@
                 "overrides": []
               },
               "options": {
-                "colorMode": "background",
+                "colorMode": "background_solid",
                 "graphMode": "none",
                 "justifyMode": "auto",
                 "orientation": "auto",
@@ -741,7 +741,7 @@
                       "options": {
                         "from": -100,
                         "result": {
-                          "color": "green",
+                          "color": "text",
                           "index": 0,
                           "text": "ok"
                         },
@@ -1038,7 +1038,7 @@
                       "options": {
                         "from": -100,
                         "result": {
-                          "color": "green",
+                          "color": "text",
                           "index": 0,
                           "text": "ok"
                         },
@@ -1212,7 +1212,7 @@
                       "options": {
                         "from": -100,
                         "result": {
-                          "color": "green",
+                          "color": "text",
                           "index": 0,
                           "text": "ok"
                         },
