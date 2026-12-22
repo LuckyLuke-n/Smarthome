@@ -23,3 +23,7 @@ Welcome to the SmartHome application! This application allows you to monitor and
 ## Usage
 - Indoor Data: The application will display the current temperature and humidity from the connected sensors.
 - Outdoor Data: Enter your desired location (city name or coordinates) to fetch the latest outdoor weather data.
+
+## Planned features
+- A user interface for sensor management
+- A user interface for the [FleetMonitoring](https://github.com/LuckyLuke-n/FleetMonitoring). The application will be added to the AppHost as a container.
